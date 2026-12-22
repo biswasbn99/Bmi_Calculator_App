@@ -8,7 +8,8 @@
   <a href="https://flutter.dev"><img src="https://img.shields.io/badge/Flutter-3.x-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter" /></a>
   <a href="https://dart.dev"><img src="https://img.shields.io/badge/Dart-3.12+-0175C2?style=for-the-badge&logo=dart&logoColor=white" alt="Dart" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-success?style=for-the-badge" alt="License" /></a>
-  <a href="https://github.com/biswasbn99/Bmi_Calculator_App/releases"><img src="https://img.shields.io/badge/Version-1.0.0%2B1-blue?style=for-the-badge" alt="Version" /></a>
+  <a href="https://github.com/biswasbn99/Bmi_Calculator_App/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/Version-1.0.0-blue?style=for-the-badge" alt="Version" /></a>
+  <a href="https://github.com/biswasbn99/Bmi_Calculator_App/releases/download/v1.0.0/BMICalculator-v1.0.0.apk"><img src="https://img.shields.io/badge/Download-APK-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Download APK" /></a>
   <a href="https://github.com/biswasbn99/Bmi_Calculator_App"><img src="https://img.shields.io/badge/Platform-Android%20%7C%20iOS%20%7C%20Web%20%7C%20Desktop-purple?style=for-the-badge" alt="Platforms" /></a>
 </p>
 
@@ -16,7 +17,7 @@
 
 ## 📖 About This Project
 
-**BMI Calculator App** is a modern health utility built with Flutter and Dart that calculates Body Mass Index (BMI) using metric inputs ($cm$ and $kg$). It provides immediate visual health assessments through an animated radial gauge, color-coded WHO category classifications, and an in-app reference table.
+**BMI Calculator App** is a modern health utility built with Flutter and Dart that calculates Body Mass Index (BMI) using metric inputs (`cm` and `kg`). It delivers immediate visual health assessments through an animated radial gauge, color-coded WHO category classifications, and an in-app reference table.
 
 ---
 
@@ -25,9 +26,10 @@
 - [Executive Project Overview](#-executive-project-overview)
 - [The Problem & The Solution](#-the-problem--the-solution)
 - [Visual UI Showcase](#-visual-ui-showcase)
-- [Explain Features](#-explain-features)
+- [Features Explained](#-features-explained)
 - [Folder & File Architecture](#-folder--file-architecture)
 - [Technology Stack, Packages & APIs](#-technology-stack-packages--apis)
+- [Download APK](#-download-apk)
 - [Installation & Local Setup Guide](#-installation--local-setup-guide)
 - [Roadmap & Future Iterations](#️-roadmap--future-iterations)
 - [Contributing](#-contributing)
@@ -37,144 +39,145 @@
 
 ## 🚀 Executive Project Overview
 
-Health awareness begins with accessible, understandable biometric feedback. Body Mass Index (BMI) is widely used by healthcare professionals worldwide as an initial diagnostic screening metric for body fatness and related health risk factors.
+Health awareness begins with accessible, understandable biometric feedback. Body Mass Index (BMI) is widely used by healthcare professionals worldwide as an initial screening metric for body composition and related health risk factors.
 
-The **BMI Calculator App** was built with three primary pillars in mind:
-- **Accuracy:** Implementing the clinical Quetelet index formula for metric computation.
-- **Visual Clarity:** Replacing plain text numbers with an animated, multi-segment radial gauge needle that visually points to the exact risk level.
-- **Frictionless Usability:** Providing instant input validation, error handling, quick resets, and clean material card layouts.
+The **BMI Calculator App** is engineered around three core principles:
+- **Accuracy:** Implements the clinical Quetelet index formula for metric BMI computation.
+- **Visual Clarity:** Replaces plain numeric outputs with an animated, multi-segment radial gauge needle that points directly to the user's risk level.
+- **Frictionless Usability:** Provides real-time input validation, clear error feedback, one-tap reset, and clean Material 3 card layouts.
 
 ### Application Scope & Capabilities
 
 | Capability | Description |
-|:---|:---|
-| **Form Input Validation** | Safeguards calculations by validating empty, non-numeric, zero, and negative values. |
-| **Accurate Metric Processing** | Computes standardized Body Mass Index using biometric metric inputs ($kg$ and $cm$). |
-| **Animated Radial Visualization** | Dynamically scales an elastic gauge needle from 10 to 40 BMI units. |
-| **Dynamic Semantic Theming** | Dynamically assigns health status colors (`Blue`, `Green`, `Orange`, `Red`) to reflect risk levels. |
-| **Comprehensive Health Reference** | Offers an in-app reference guide displaying all standard BMI ranges for quick education. |
-| **State Reset & Replay** | Empties form state and resets visual gauge and result cards cleanly. |
+| :--- | :--- |
+| **Form Input Validation** | Safeguards calculations by rejecting empty, non-numeric, zero, and negative values. |
+| **Metric BMI Processing** | Computes standardized Body Mass Index from height (`cm`) and weight (`kg`). |
+| **Animated Radial Visualization** | Smoothly animates an elastic gauge needle across a `10`–`40` BMI scale. |
+| **Dynamic Semantic Theming** | Applies color-coded status indicators (`Blue`, `Green`, `Orange`, `Red`) by health risk. |
+| **Built-in Reference Guide** | Displays standard WHO BMI category ranges directly on the main screen. |
+| **One-Tap State Reset** | Clears input fields and resets the result card and gauge cleanly. |
 
 ---
 
 ## 💡 The Problem & The Solution
 
-```
-┌────────────────────────────────────────┐       ┌────────────────────────────────────────┐
-│              THE PROBLEM               │       │              THE SOLUTION              │
-├────────────────────────────────────────┤       ├────────────────────────────────────────┤
-│ ❌ Numbers without medical meaning     │  ───► │ ✅ Instant badge & color-coded status   │
-│ ❌ Static, dull presentation           │  ───► │ ✅ Dynamic animated radial needle gauge│
-│ ❌ External chart searches required    │  ───► │ ✅ In-app WHO clinical reference table │
-│ ❌ Cryptic crash-prone input errors    │  ───► │ ✅ Real-time input validation & hints  │
-└────────────────────────────────────────┘       └────────────────────────────────────────┘
-```
-
-### The Problem
-Traditional health calculators suffer from several critical UX shortcomings:
-- **Lack of Immediate Health Context:** Users receive a raw number like `27.8` without knowing what it means for their body.
-- **Cluttered & Unfriendly Interfaces:** Many existing solutions are riddled with banner ads or confusing imperial/metric selectors with poor touch targets.
-- **No Visual Dial Representation:** Users cannot easily see where they sit between the boundary lines of healthy weight and obesity.
-
-### The Solution
-The **BMI Calculator App** addresses these problems through:
-- **Instant Contextual Feedback:** Alongside the numeric result, a prominent status badge and color theme immediately communicate the health classification.
-- **Animated Dial Gauge:** A custom radial gauge indicator allows users to intuitively see how close they are to adjacent categories.
-- **Built-in Education:** An on-screen reference legend provides full transparency into category thresholds without navigating away.
+| The Problem | The Solution |
+| :--- | :--- |
+| ❌ **Numbers without medical context:** Users see a raw value like `27.8` without knowing what it means. | ✅ **Instant contextual feedback:** Displays a color-coded WHO classification badge alongside the score. |
+| ❌ **Static, unengaging presentation:** Plain text results fail to show proximity to healthy boundaries. | ✅ **Animated radial gauge:** An elastic needle visually maps the score across four colored risk zones. |
+| ❌ **External chart lookups required:** Users have to leave the app to check BMI category ranges. | ✅ **In-app reference matrix:** Embeds a clean WHO category legend directly below the calculator. |
+| ❌ **Crash-prone or cryptic inputs:** Missing validation leads to runtime errors or invalid outputs. | ✅ **Defensive form validation:** Enforces numeric keyboards and validates every input before calculation. |
 
 ---
 
 ## 📱 Visual UI Showcase
 
-Experience the application interface through the captures below:
-
-| 1. Splash Screen | 2. BMI Calculator Screen | 3. BMI Result Screen |
-| :---: | :---: | :---: |
-| <img src="screenshots/splash_screen.jpeg" width="260" alt="Splash Screen" /> | <img src="screenshots/BMI_Calculator_Screen.jpeg" width="260" alt="BMI Calculator Screen" /> | <img src="screenshots/BMI_result_screen.jpeg" width="260" alt="BMI Result Screen" /> |
-| **Launch & Brand Experience**<br/>Smooth fade & scale transitions with circular progress indicator. | **Data Entry & Reference**<br/>Clean form inputs with units, validation, and reference table. | **Visual Result & Gauge**<br/>Prominent score, category badge, and animated radial needle gauge. |
+<table>
+  <tr>
+    <th width="33%" align="center">1. Splash Screen</th>
+    <th width="33%" align="center">2. BMI Calculator Screen</th>
+    <th width="33%" align="center">3. BMI Result Screen</th>
+  </tr>
+  <tr>
+    <td width="33%" align="center">
+      <img src="screenshots/splash_screen.jpeg" width="240" height="533" alt="Splash Screen" />
+    </td>
+    <td width="33%" align="center">
+      <img src="screenshots/BMI_Calculator_Screen.jpeg" width="240" height="533" alt="BMI Calculator Screen" />
+    </td>
+    <td width="33%" align="center">
+      <img src="screenshots/BMI_result_screen.jpeg" width="240" height="533" alt="BMI Result Screen" />
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" align="center">
+      <strong>Launch & Brand Experience</strong><br/>
+      Smooth fade & scale transitions with a loading indicator.
+    </td>
+    <td width="33%" align="center">
+      <strong>Data Entry & Reference</strong><br/>
+      Structured inputs with units, validation, and reference table.
+    </td>
+    <td width="33%" align="center">
+      <strong>Visual Result & Gauge</strong><br/>
+      BMI score, category badge, and animated radial needle gauge.
+    </td>
+  </tr>
+</table>
 
 ---
 
-## ✨ Explain Features
+## ✨ Features Explained
 
 ### 1. Animated Splash Screen
-- **Technical Implementation:** Uses `SingleTickerProviderStateMixin` with an `AnimationController` configured for 1200ms.
-- **Choreography:** Synchronously combines a `FadeTransition` with a `ScaleTransition` (`Tween(begin: 0.8, end: 1.0)` using `Curves.easeIn`).
-- **Brand Identity:** Displays the app icon, title, subtitle (*"Know your body, know your health"*), and an indicator before automatically navigating to the calculator screen after 3 seconds.
+- **Implementation:** Uses `SingleTickerProviderStateMixin` with an `AnimationController` configured for `1200ms`.
+- **Animation:** Combines `FadeTransition` and `ScaleTransition` (`Tween(begin: 0.8, end: 1.0)` with `Curves.easeIn`).
+- **Navigation:** Displays the branded icon, title, subtitle (*"Know you body, know your health"*), and a `CircularProgressIndicator` before navigating to `BmiCalculatorScreen` after 3 seconds.
 
-### 2. Form Validation & User Input Sanitization
-- **Modular Inputs:** Encapsulated in the `InputCard` widget with dedicated `_NumericField` controls.
-- **Field Constraints:** Enforces `TextInputType.number` to automatically summon the numeric keyboard on mobile devices.
-- **Validation Guard:** Checks for empty inputs, invalid character parses, zero, or negative numbers to ensure safe mathematical operations.
+### 2. Form Validation & Input Sanitization
+- **Modular Inputs:** Encapsulated inside `InputCard` using reusable `_NumericField` widgets.
+- **Numeric Keyboard:** Enforces `TextInputType.number` for fast mobile data entry.
+- **Validation Rules:** Rejects empty fields, non-numeric text, zero, and negative values with clear inline error messages.
 
-### 3. Metric Quetelet BMI Computation Engine
-- Converts centimeters ($cm$) into meters ($m$):
+### 3. Metric BMI Computation Engine
+- Converts height from centimeters (`cm`) to meters (`m`):
   $$\text{Height (m)} = \frac{\text{Height (cm)}}{100}$$
-- Calculates BMI using the clinical formula:
+- Computes BMI using the Quetelet index formula:
   $$\text{BMI} = \frac{\text{Weight (kg)}}{[\text{Height (m)}]^2}$$
-- Formats output to a clean single decimal precision (`toStringAsFixed(1)`).
+- Formats the final score to one decimal place (`toStringAsFixed(1)`).
 
 ### 4. Animated Radial Gauge Indicator
-- **Package Integration:** Leverages `gauge_indicator` to render an `AnimatedRadialGauge`.
-- **Dynamic Physics:** Needle animates using `Curves.elasticOut` over an 800ms duration.
-- **4 Distinct Colored Zones:**
-  - `10.0 - 18.5`: **Underweight** (Blue `#42A5F5`)
-  - `18.5 - 25.0`: **Normal weight** (Green `#66BB6A`)
-  - `25.0 - 30.0`: **Overweight** (Orange `#FFA726`)
-  - `30.0 - 40.0`: **Obese** (Red `#EF5350`)
+- **Package:** Powered by `gauge_indicator` (`AnimatedRadialGauge`).
+- **Physics:** Animates the needle pointer with `Curves.elasticOut` over `800ms`, clamped between `10` and `40`.
+- **Color Zones:**
+  - `10.0 – 18.5`: **Underweight** (`#42A5F5` Blue)
+  - `18.5 – 25.0`: **Normal weight** (`#66BB6A` Green)
+  - `25.0 – 30.0`: **Overweight** (`#FFA726` Orange)
+  - `30.0 – 40.0`: **Obese** (`#EF5350` Red)
 
-### 5. In-App Reference Matrix Card
-- Provides an immediate reference card (`BmiReferenceTable`) displaying all 4 categories and their exact numeric intervals.
-- Features matching chromatic indicators for effortless visual correlation.
+### 5. In-App Reference Matrix
+- `BmiReferenceTable` displays all four WHO BMI categories with matching color markers for instant visual correlation.
 
-### 6. One-Tap Form Reset
-- Includes a clean `Reset` button that clears text controllers and resets the calculation state, allowing users to perform another calculation instantly.
+### 6. One-Tap Reset
+- A dedicated **Reset** button clears both `TextEditingController` instances and resets `_bmi`, `_category`, and `_categoryColor` back to their initial state.
 
 ---
 
 ## 📂 Folder & File Architecture
 
-The project is structured according to clean code principles, separating presentation components from core constants:
+The project follows a clean separation between core design tokens and the UI presentation layer:
 
 ```text
 bmi_calculator_app/
-│
-├── android/                             # Android native platform code & build scripts
-├── ios/                                 # iOS native platform code & build scripts
-├── web/                                 # Web platform entry points & icons
-├── windows/                             # Windows desktop platform code
-├── macos/                               # macOS desktop platform code
-├── linux/                               # Linux desktop platform code
-│
-├── screenshots/                         # Visual application UI captures
-│   ├── splash_screen.jpeg               # Animated splash screen showcase
-│   ├── BMI_Calculator_Screen.jpeg       # Form inputs & reference screen showcase
-│   └── BMI_result_screen.jpeg           # Calculated score & radial gauge showcase
-│
-├── lib/                                 # Main Dart source code
-│   ├── core/                            # Global app-wide definitions
-│   │   └── app_colors.dart              # Semantic colors, theme tokens & category palettes
-│   │
-│   ├── presentation/                    # UI layer (Screens & Widgets)
-│   │   ├── screens/                     # Full-screen view widgets
-│   │   │   ├── splash_screen.dart           # Animated splash screen with auto-navigation
-│   │   │   └── bmi_calculator_screen.dart   # Main screen containing state & calculation logic
-│   │   │
-│   │   └── widgets/                     # Reusable modular UI components
-│   │       ├── input_card.dart              # Card containing height & weight fields + validators
-│   │       ├── result_card.dart             # Output card with score, badge, & radial gauge
-│   │       └── bmi_reference_table.dart     # WHO category reference legend
-│   │
-│   ├── bmi_calculator_app.dart          # MaterialApp configuration, routes & theme setup
-│   └── main.dart                        # Application bootstrap entry point
-│
+├── android/                             # Android native configuration & build files
+├── ios/                                 # iOS native configuration & build files
+├── web/                                 # Web entry points & icons
+├── windows/                             # Windows desktop configuration
+├── macos/                               # macOS desktop configuration
+├── linux/                               # Linux desktop configuration
+├── screenshots/                         # UI showcase captures
+│   ├── splash_screen.jpeg               # Animated splash screen
+│   ├── BMI_Calculator_Screen.jpeg       # Input form & reference table
+│   └── BMI_result_screen.jpeg           # Result card & radial gauge
+├── lib/                                 # Application source code
+│   ├── core/                            # Core constants & theme tokens
+│   │   └── app_colors.dart              # Semantic colors & category palettes
+│   ├── presentation/                    # Presentation layer (Screens & Widgets)
+│   │   ├── screens/                     # Top-level screen widgets
+│   │   │   ├── splash_screen.dart           # Animated splash screen
+│   │   │   └── bmi_calculator_screen.dart   # Main calculator screen & state logic
+│   │   └── widgets/                     # Reusable UI components
+│   │       ├── input_card.dart              # Height & weight inputs + validators
+│   │       ├── result_card.dart             # BMI score, badge & radial gauge
+│   │       └── bmi_reference_table.dart     # WHO category reference table
+│   ├── bmi_calculator_app.dart          # Root MaterialApp & theme setup
+│   └── main.dart                        # Application entry point
 ├── test/                                # Automated tests
-│   └── widget_test.dart                 # Widget testing suite
-│
-├── pubspec.yaml                         # Package dependencies, fonts & metadata
-├── analysis_options.yaml                # Dart & Flutter linting rules
-├── LICENSE                              # MIT Open Source License
-└── README.md                            # Comprehensive project documentation
+│   └── widget_test.dart                 # Widget test suite
+├── pubspec.yaml                         # Dependencies & project metadata
+├── analysis_options.yaml                # Dart & Flutter lint rules
+├── LICENSE                              # MIT License
+└── README.md                            # Project documentation
 ```
 
 ---
@@ -184,50 +187,72 @@ bmi_calculator_app/
 ### Technologies & Tools Summary
 
 | Category | Technology / Tool | Purpose in Project |
-|:---|:---|:---|
+| :--- | :--- | :--- |
 | **Core Framework** | [Flutter SDK](https://flutter.dev/) (v3.x / SDK `^3.12.2`) | Cross-platform UI development for Android, iOS, Web & Desktop |
-| **Language** | [Dart](https://dart.dev/) | Strongly-typed object-oriented programming with Dart 3 Pattern Matching & Records |
-| **UI Components** | [gauge_indicator](https://pub.dev/packages/gauge_indicator) | Animated radial speed-dial gauge with needle pointer and custom color zones |
-| **Iconography** | [cupertino_icons](https://pub.dev/packages/cupertino_icons) & Material Icons | Crisp, cross-platform vector icons |
-| **Design System** | Material Design 3 | Card elevations, custom typography, rounded borders, and semantic color palette |
-| **Code Quality** | [flutter_lints](https://pub.dev/packages/flutter_lints) (`^6.0.0`) | Static code analysis and enforcement of Dart style guidelines |
-| **Version Control** | Git & [GitHub](https://github.com/biswasbn99/Bmi_Calculator_App) | Source code management and repository hosting |
-| **IDEs / Editors** | VS Code & Android Studio | Application development, debugging, and testing |
+| **Language** | [Dart](https://dart.dev/) | Strongly-typed language utilizing Dart 3 Records & Pattern Matching |
+| **UI Components** | [gauge_indicator](https://pub.dev/packages/gauge_indicator) | Animated radial gauge with needle pointer and multi-zone arcs |
+| **Iconography** | [cupertino_icons](https://pub.dev/packages/cupertino_icons) & Material Icons | Cross-platform vector icons |
+| **Design System** | Material Design 3 | Card elevations, typography, rounded borders, and color seeding |
+| **Code Quality** | [flutter_lints](https://pub.dev/packages/flutter_lints) (`^6.0.0`) | Static analysis and Dart/Flutter best-practice enforcement |
+| **Version Control** | Git & [GitHub](https://github.com/biswasbn99/Bmi_Calculator_App) | Source control, releases, and repository hosting |
+| **IDEs / Editors** | VS Code & Android Studio | Development, debugging, and emulator testing |
 
-### Framework & Language Highlights
-- **[Flutter](https://flutter.dev/):** Google's cross-platform UI toolkit targeting high 60fps/120fps performance.
-- **[Dart](https://dart.dev/):** Modern client-optimized programming language utilizing modern Dart 3 features like pattern matching and records:
-  ```dart
-  (String, Color) _classify(double bmi) {
-    if (bmi < 18.5) return ('Underweight', AppColors.underweight);
-    if (bmi < 25) return ('Normal weight', AppColors.normal);
-    if (bmi < 30) return ('Overweight', AppColors.overweight);
-    return ('Obese', AppColors.obese);
-  }
-  ```
+### Dart 3 Records Highlight
+Category classification returns a strongly-typed `(String, Color)` record:
 
-### External Packages & Plugins
-- **[`gauge_indicator`](https://pub.dev/packages/gauge_indicator):** Utilized for the radial gauge visualization:
-  - Custom `GaugeAxis` style with zone spacing and customized needle pointers.
-  - Smooth animation transitions using `AnimatedRadialGauge`.
-- **[`cupertino_icons`](https://pub.dev/packages/cupertino_icons):** iOS-styled iconography.
-- **[`flutter_lints`](https://pub.dev/packages/flutter_lints):** Strict code analysis rules maintaining enterprise code quality.
+```dart
+(String, Color) _classify(double bmi) {
+  if (bmi < 18.5) return ('Underweight', AppColors.underweight);
+  if (bmi < 25) return ('Normal weight', AppColors.normal);
+  if (bmi < 30) return ('Overweight', AppColors.overweight);
+  return ('Obese', AppColors.obese);
+}
+```
+
+### Packages Used
+- **[`gauge_indicator`](https://pub.dev/packages/gauge_indicator):** Renders `AnimatedRadialGauge` with `GaugeAxis`, `GaugePointer.needle`, and `GaugeZone` segments.
+- **[`cupertino_icons`](https://pub.dev/packages/cupertino_icons):** Provides iOS-style icon assets.
+- **[`flutter_lints`](https://pub.dev/packages/flutter_lints):** Enforces recommended Flutter lint rules.
+
+---
+
+## 📥 Download APK
+
+Try the app directly on your Android device without building from source:
+
+<p>
+  <a href="https://github.com/biswasbn99/Bmi_Calculator_App/releases/download/v1.0.0/BMICalculator-v1.0.0.apk">
+    <img src="https://img.shields.io/badge/Download_APK-BMICalculator--v1.0.0.apk-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Download BMICalculator-v1.0.0.apk" />
+  </a>
+</p>
+
+- **Direct APK Download (`BMICalculator-v1.0.0.apk`):** [https://github.com/biswasbn99/Bmi_Calculator_App/releases/download/v1.0.0/BMICalculator-v1.0.0.apk](https://github.com/biswasbn99/Bmi_Calculator_App/releases/download/v1.0.0/BMICalculator-v1.0.0.apk)
+- **GitHub Release Page (`v1.0.0`):** [https://github.com/biswasbn99/Bmi_Calculator_App/releases/tag/v1.0.0](https://github.com/biswasbn99/Bmi_Calculator_App/releases/tag/v1.0.0)
+
+| Release | File | Architecture | Size | Release Page |
+| :--- | :--- | :--- | :--- | :--- |
+| **v1.0.0** | `BMICalculator-v1.0.0.apk` | `arm64` | ~15.7 MB | [View Release v1.0.0](https://github.com/biswasbn99/Bmi_Calculator_App/releases/tag/v1.0.0) |
+
+### Quick Install on Android
+1. Download [`BMICalculator-v1.0.0.apk`](https://github.com/biswasbn99/Bmi_Calculator_App/releases/download/v1.0.0/BMICalculator-v1.0.0.apk) on your Android device.
+2. Enable **Install from unknown sources** if prompted.
+3. Open `BMICalculator-v1.0.0.apk` and tap **Install**.
 
 ---
 
 ## 🚀 Installation & Local Setup Guide
 
-Follow this step-by-step guide to clone and run the application locally on your workstation:
+Follow these steps to clone and run the project locally:
 
 ### 1. Prerequisites
-Verify that your machine has the following tools installed:
+Ensure the following tools are installed on your machine:
 - [Flutter SDK](https://docs.flutter.dev/get-started/install) (`>= 3.12.2`)
 - [Dart SDK](https://dart.dev/get-dart)
 - [Git](https://git-scm.com/)
-- Android Studio / VS Code with Flutter extensions installed
-- An active Android emulator, iOS simulator, or connected physical device
+- Android Studio or VS Code with Flutter/Dart extensions
+- An active Android emulator, iOS simulator, or physical device
 
-Check your environment setup:
+Verify your environment:
 ```bash
 flutter doctor
 ```
@@ -238,19 +263,17 @@ git clone https://github.com/biswasbn99/Bmi_Calculator_App.git
 cd Bmi_Calculator_App
 ```
 
-### 3. Fetch Dependencies
-Download all required packages:
+### 3. Install Dependencies
 ```bash
 flutter pub get
 ```
 
-### 4. Verify Connected Devices
+### 4. Check Connected Devices
 ```bash
 flutter devices
 ```
 
-### 5. Launch the Application
-Start the app in debug mode on your connected target:
+### 5. Run the Application
 ```bash
 flutter run
 ```
@@ -259,20 +282,18 @@ flutter run
 
 ## 🗺️ Roadmap & Future Iterations
 
-We are continuously planning enhancements to make the app even more comprehensive:
-
-- [ ] **Dual Measurement System:** Add a seamless toggle between Metric ($cm$, $kg$) and Imperial ($ft/in$, $lbs$).
-- [ ] **Calculation History & Persistence:** Local storage integration (via Hive or SharedPreferences) to record past entries with timestamps.
-- [ ] **Visual Progress Graphs:** Track weight and BMI trends over time using interactive line charts.
-- [ ] **Advanced Health Metrics:** Calculate Basal Metabolic Rate (BMR) and Ideal Body Weight (IBW) based on age and biological sex.
-- [ ] **Dark Mode / Dynamic Theming:** Full support for dark theme and system-level brightness transitions.
-- [ ] **PDF & Social Sharing:** Export personal health assessment reports as downloadable PDFs or shareable cards.
+- [ ] **Dual Measurement System:** Toggle between Metric (`cm`, `kg`) and Imperial (`ft/in`, `lbs`) units.
+- [ ] **Calculation History & Persistence:** Save past BMI entries with timestamps using Hive or SharedPreferences.
+- [ ] **Visual Progress Charts:** Track BMI and weight trends over time with interactive line charts.
+- [ ] **Advanced Health Metrics:** Add Basal Metabolic Rate (BMR) and Ideal Body Weight (IBW) calculations.
+- [ ] **Dark Mode Support:** Full dynamic dark theme aligned with system brightness settings.
+- [ ] **PDF & Social Sharing:** Export health assessment summaries as PDFs or shareable cards.
 
 ---
 
 ## 🤝 Contributing
 
-Contributions make the open-source community an incredible place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
+Contributions are always welcome and appreciated!
 
 1. **Fork the Repository**
 2. **Create a Feature Branch:**
